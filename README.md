@@ -1,98 +1,343 @@
-Campus OS
-An enterprise digital campus operating system and university ERP platform built with React 19, TypeScript, Tailwind CSS v4, Express, Firebase, and the Google GenAI SDK.
-Campus OS unifies role-based campus portals, real-time notifications and deadline tracking, learning management, placements, campus services, and server-side AI workflows in a single full-stack application.
-Features
-Authentication & Role-Based Access Control (RBAC)
-Multi-Modal Authentication: Email/password sign-in, 6-digit timed Email OTP verification, Google Sign-In, account registration with live password strength validation, email verification flow, and password reset.
-Role-Based Portals: Isolated views and route guards (ProtectedRoute) supporting student, faculty, admin, parent, placement_officer, recruiter, club_coordinator, librarian, hostel_warden, transport_manager, accounts, principal, and super_admin.
-Demo Mode Role Switcher: Built-in demo switcher in the navigation bar for rapid testing across institutional roles.
-Light & Dark Theme: Light theme by default with a persistent light/dark mode toggle.
-Role Dashboards
-Student Dashboard: Attendance overview, AI attendance insights, pending assignments, exam results, timetable, and CGPA tracking.
-Faculty Dashboard: Class attendance marking, assignment publishing, and course oversight.
-Admin Dashboard: University-wide governance, user management, and analytics.
-Placement Dashboard: Recruitment drive management, eligibility filtering, and applicant tracking.
-Parent Dashboard: Ward attendance, academic standing, hostel/transport details, and fee status.
-Campus Portals
-Notifications Portal (NotificationsPortal): Real-time campus updates, assignment/fee/library deadlines, attendance threshold alerts, category/status/search filters, read/pin/dismiss controls, deep-links to target portals, and a staff alert broadcast composer.
-Learning Portal (LmsPortal): Course modules, lesson progress tracking, interactive quizzes, and AI note summarization.
-Placement Portal (PlacementPortal): Job & internship listings, eligibility checks, and one-click applications.
-AI Campus Assistant (AiAssistantPortal): Chat copilot, question paper generator, ATS resume scorer, and text summarizer.
-Scholarships Portal (ScholarshipPortal): Government, private, merit, and need-based scholarship discovery and applications.
-Digital Library (LibraryPortal): Catalog search, book issue/return workflows, and due-date tracking.
-Hostel & Transport (HostelTransportPortal): Room allocation, daily mess menu, and shuttle route tracking.
-Social Feed & Events (SocialNetworkPortal, EventManagementPortal): Campus posts, club updates, comments, and event/hackathon registration.
-Campus Marketplace (CampusMarketplacePortal): Peer-to-peer student listings for books, electronics, and cycles.
-Alumni Network (AlumniPortal): Alumni directory and mentorship requests.
-Grievance & Complaints (ComplaintPortal): Ticket submission and resolution status tracking.
-Tech Stack
-Frontend: React 19, TypeScript, Vite 6, Tailwind CSS v4, Lucide React, Zod
-Backend: Node.js, Express, tsx, @google/genai
-Auth & Data Schema: Firebase (firebase/app, firebase/auth, firebase/firestore), firestore.rules, firebase-blueprint.json
-Project Structure
-Text
-├── server.ts                        # Express server + Vite middleware + Gemini API routes
-├── index.html                       # Application HTML entry point
-├── package.json                     # Dependencies and npm scripts
-├── firebase-blueprint.json          # Firestore user schema blueprint
-├── firestore.rules                  # Firestore security rules
-├── .env.example                     # Environment variable template
-└── src/
-    ├── App.tsx                      # Root layout, theme state, and portal routing
-    ├── index.css                    # Tailwind CSS v4 configuration
-    ├── types/index.ts               # Shared TypeScript interfaces and role definitions
-    ├── context/
-    │   ├── AuthContext.tsx          # Authentication state, OTP, and role switching
-    │   └── CampusDataContext.tsx    # Centralized state for portals and live notifications
-    ├── firebase/config.ts           # Firebase app, Auth, and Firestore initialization
-    ├── services/
-    │   ├── api.ts                   # Client wrappers for /api/ai/* endpoints
-    │   └── authService.ts           # Authentication service layer
-    ├── utils/validation.ts          # Zod validation schemas for auth forms
-    ├── mockData/initialData.ts      # Seed data for local development and demo mode
-    ├── pages/                       # Landing, ForgotPassword, Unauthorized, NotFound, SessionExpired
-    └── components/
-        ├── auth/                    # LoginForm, RegisterForm, OTPInput, ProtectedRoute, etc.
-        ├── layout/                  # Navbar and role-aware Sidebar
-        ├── dashboards/              # Student, Faculty, Admin, Placement, Parent dashboards
-        └── portals/                 # LMS, Placements, Notifications, Library, Hostel, AI, etc.
-Getting Started
-Prerequisites
-Node.js (v18+ recommended; v22 supported)
-npm (or Bun)
-1. Clone the repository
-Bash
+
+# 🎓 Campus OS – Enterprise Digital Campus Operating System
+
+> An all-in-one digital campus platform designed to unify university operations, academics, communication, student services, and AI-powered workflows.
+
+Campus OS is a full-stack university ERP and digital campus operating system built using **React 19, TypeScript, Tailwind CSS v4, Express, Firebase, and the Google GenAI SDK**.
+
+It provides role-based campus portals, academic management, real-time notifications, placement services, digital learning tools, and AI-powered academic assistance through a centralized platform.
+
+---
+
+## 🚀 Features
+
+### 🔐 Authentication & Role-Based Access Control
+
+- Email and password authentication
+- 6-digit timed Email OTP verification
+- Google Sign-In
+- User registration with live password strength validation
+- Email verification workflow
+- Password reset functionality
+- Protected routes with role-based authorization
+- Demo mode with role switching
+- Persistent Light and Dark theme support
+
+### 👥 Supported User Roles
+
+Campus OS supports dedicated portals and role-based access for:
+
+- Student
+- Faculty
+- Admin
+- Parent
+- Placement Officer
+- Recruiter
+- Club Coordinator
+- Librarian
+- Hostel Warden
+- Transport Manager
+- Accounts
+- Principal
+- Super Admin
+
+### 📊 Role-Based Dashboards
+
+| Role | Dashboard Features |
+|---|---|
+| Student | Attendance, assignments, results, timetable, CGPA tracking and AI insights |
+| Faculty | Attendance marking, assignment publishing and course management |
+| Admin | User management, campus analytics and institutional governance |
+| Placement Officer | Recruitment drives, eligibility filtering and applicant tracking |
+| Parent | Student attendance, academic progress, fees, hostel and transport details |
+
+---
+
+## 🏫 Campus Portals
+
+### 🔔 Notifications Portal
+- Real-time campus notifications
+- Assignment, fee and library deadline tracking
+- Attendance threshold alerts
+- Search, category and status filters
+- Read, pin and dismiss controls
+- Deep-links to relevant portals
+- Staff alert broadcasting
+
+### 📚 Learning Management System (LMS)
+- Course modules and learning materials
+- Lesson progress tracking
+- Interactive quizzes
+- AI-powered note summarization
+
+### 💼 Placement Portal
+- Job and internship listings
+- Eligibility verification
+- One-click applications
+- Recruitment drive management
+
+### 🤖 AI Campus Assistant
+- AI-powered campus chatbot
+- University question paper generator
+- ATS resume scoring and feedback
+- Academic text summarization
+
+### 🎓 Scholarship Portal
+- Government scholarships
+- Private scholarships
+- Merit-based opportunities
+- Need-based scholarships
+- Scholarship application support
+
+### 📖 Digital Library
+- Digital book catalog
+- Book search
+- Issue and return workflows
+- Due-date tracking
+
+### 🏠 Hostel & Transport Portal
+- Hostel room allocation
+- Daily mess menu
+- Shuttle route tracking
+
+### 🌐 Social Network & Events
+- Campus social feed
+- Club updates
+- Post comments
+- Event management
+- Hackathon and event registration
+
+### 🛒 Campus Marketplace
+- Peer-to-peer marketplace
+- Books
+- Electronics
+- Cycles and other student listings
+
+### 🎓 Alumni Network
+- Alumni directory
+- Mentorship request functionality
+
+### 📝 Grievance & Complaint Portal
+- Complaint submission
+- Ticket tracking
+- Resolution status monitoring
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React 19 | Frontend UI |
+| TypeScript | Type-safe development |
+| Vite 6 | Frontend build and development |
+| Tailwind CSS v4 | Styling and responsive UI |
+| Lucide React | Icons |
+| Zod | Schema validation |
+| Node.js | Backend runtime |
+| Express | Server and API framework |
+| Firebase Authentication | Authentication services |
+| Firebase Firestore | Database and campus data |
+| Google GenAI SDK | AI-powered functionalities |
+
+---
+
+## 📂 Project Structure
+
+```text
+Campus-OS/
+├── server.ts
+├── index.html
+├── package.json
+├── firebase-blueprint.json
+├── firestore.rules
+├── .env.example
+├── src/
+│   ├── App.tsx
+│   ├── index.css
+│   ├── types/
+│   │   └── index.ts
+│   ├── context/
+│   │   ├── AuthContext.tsx
+│   │   └── CampusDataContext.tsx
+│   ├── firebase/
+│   │   └── config.ts
+│   ├── services/
+│   │   ├── api.ts
+│   │   └── authService.ts
+│   ├── utils/
+│   │   └── validation.ts
+│   ├── mockData/
+│   │   └── initialData.ts
+│   ├── pages/
+│   │   ├── Landing
+│   │   ├── ForgotPassword
+│   │   ├── Unauthorized
+│   │   ├── NotFound
+│   │   └── SessionExpired
+│   └── components/
+│       ├── auth/
+│       ├── layout/
+│       ├── dashboards/
+│       └── portals/
+```
+
+### Key Files
+
+| File | Description |
+|---|---|
+| `server.ts` | Express server, Vite middleware and Gemini API routes |
+| `src/App.tsx` | Root layout, theme management and portal routing |
+| `src/context/AuthContext.tsx` | Authentication state, OTP and role switching |
+| `src/context/CampusDataContext.tsx` | Centralized campus data and notifications |
+| `src/firebase/config.ts` | Firebase initialization and configuration |
+| `src/services/api.ts` | Client-side API wrappers |
+| `src/services/authService.ts` | Authentication service layer |
+| `src/utils/validation.ts` | Zod validation schemas |
+| `src/mockData/initialData.ts` | Demo and development seed data |
+| `firestore.rules` | Firestore security rules |
+| `firebase-blueprint.json` | Firestore schema blueprint |
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/) – v18 or newer
+- npm or Bun
+- Firebase project (optional for demo configuration, required for live Firebase integration)
+- Google Gemini API key
+
+### 1. Clone the Repository
+
+```bash
 git clone <your-repository-url>
+```
+
+Navigate to the project directory:
+
+```bash
 cd <repository-folder>
-2. Install dependencies
-Bash
+```
+
+### 2. Install Dependencies
+
+```bash
 npm install
-3. Configure environment variables
-Copy .env.example to .env and add your keys:
-Bash
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file from the example:
+
+```bash
 cp .env.example .env
-Env
-GEMINI_API_KEY="your_gemini_api_key"
-APP_URL="http://localhost:3000"
-Note: GEMINI_API_KEY is used strictly on the server inside server.ts and is never exposed to the browser bundle. If you connect a live Firebase project, update src/firebase/config.ts with your Firebase project configuration and deploy firestore.rules.
-4. Run the development server
-Bash
+```
+
+Configure your environment variables:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+APP_URL=http://localhost:3000
+```
+
+> **Security:** The Gemini API key is used exclusively on the server inside `server.ts`. It must never be exposed in the frontend bundle.
+
+### 4. Configure Firebase
+
+If connecting a live Firebase project:
+
+1. Configure your Firebase project.
+2. Update `src/firebase/config.ts` with your Firebase configuration.
+3. Configure Firebase Authentication providers.
+4. Set up Firestore.
+5. Review and deploy `firestore.rules`.
+
+### 5. Run the Development Server
+
+```bash
 npm run dev
-The Express + Vite development server starts on http://localhost:3000.
-Available Scripts
-Command	Description
-npm run dev	Starts the Express server (server.ts) with Vite middleware on port 3000
-npm run build	Builds the Vite frontend to dist/ and bundles server.ts to dist/server.cjs
-npm run start	Runs the production bundle (node dist/server.cjs)
-npm run lint	Runs TypeScript type checking (tsc --noEmit)
-npm run clean	Removes the dist directory
-Server API Endpoints
-All AI routes are hosted in server.ts using @google/genai:
-Method	Endpoint	Purpose
-POST	/api/ai/chat	Campus AI assistant chat responses
-POST	/api/ai/question-paper	Multi-section university exam paper generation
-POST	/api/ai/resume-score	Structured JSON ATS resume evaluation and feedback
-POST	/api/ai/attendance-insights	Attendance margin and 75% threshold guidance
-POST	/api/ai/summarize	Academic text and study note summarization
-License
-This project is intended for educational and institutional software development. Add your preferred license file (MIT, Apache-2.0, etc.) before publishing.
+```
+
+The development server will start at:
+
+**http://localhost:3000**
+
+---
+
+## 📜 Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the Express and Vite development server |
+| `npm run build` | Builds frontend and bundles the server |
+| `npm run start` | Runs the production server |
+| `npm run lint` | Runs TypeScript type checking |
+| `npm run clean` | Removes the `dist` directory |
+
+---
+
+## 🤖 AI API Endpoints
+
+All AI functionalities are handled server-side using the Google GenAI SDK.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/ai/chat` | AI campus assistant chat responses |
+| POST | `/api/ai/question-paper` | Generates multi-section university question papers |
+| POST | `/api/ai/resume-score` | ATS resume evaluation and feedback |
+| POST | `/api/ai/attendance-insights` | Attendance analysis and 75% threshold guidance |
+| POST | `/api/ai/summarize` | Academic text and study note summarization |
+
+---
+
+## 🔒 Security
+
+- Role-based route protection
+- Server-side API key management
+- Authentication workflows
+- Firestore security rules
+- Input validation with Zod
+- Protected portal access
+
+> Review and customize Firebase security rules before deploying Campus OS to production. Demo mode and client-side role switching should not be treated as production authorization.
+
+---
+
+## 🎨 UI & Experience
+
+- Responsive campus dashboard interface
+- Light and Dark themes
+- Role-aware navigation
+- Modular portal architecture
+- Real-time notification interface
+- Interactive academic workflows
+
+---
+
+## 📈 Future Enhancements
+
+- Mobile application support
+- Advanced university analytics
+- AI-powered academic recommendations
+- Smart timetable generation
+- Online payment integration
+- Attendance integration with biometric systems
+- Advanced student performance prediction
+- Cloud deployment and institutional scalability
+
+---
+
+## 📄 License
+
+This project is intended for educational and institutional software development.
+
+Add a license file such as [MIT](https://opensource.org/licenses/MIT) or Apache-2.0 before distributing the project publicly.
+
+---
+
+
+```
